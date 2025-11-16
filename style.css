@@ -258,7 +258,7 @@ color:black;
     width:90%;
     /*aspect-ration:16/9 instead of heigth use .*/
     height:550px;/*give in px not in vh as will disturb*/
-    background-image: url(./images/projects/Project1.png);
+    background-image: url(Project1.png);
     background-position: center ;
     background-size: cover; 
     position:relative;
@@ -292,14 +292,14 @@ color:black;
 }
 .p2{
 align-self: flex-end;
-background-image: url(./images/projects/Project2.png);
+background-image: url(Project2.png);
 }
 .p3{
-background-image: url(./images/projects/Project3.png);
+background-image: url(Project3.png);
 }
 .p4{
 align-self: flex-end;
-background-image: url(./images/projects/Project4.png);
+background-image: url(Project4.png);
 }
 
 .project-content{
@@ -574,4 +574,5 @@ input::placeholder , textarea::placeholder{
     font-size:2rem;
    }
 }
+
 
