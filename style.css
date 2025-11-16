@@ -1,0 +1,577 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior: smooth;
+}
+.wrap{
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y:auto;
+}
+.container{
+    max-width: 1100px;
+    margin:0px auto;
+    /* height: 100vh; */
+}
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navtxt::first-letter{
+    font-size: 5rem;
+    font-weight: 600;
+}
+.navtxt span{
+    font-size: 2rem;
+    position:relative;
+    bottom:1rem;
+    font-weight: bolder;
+}
+.navlinks{
+    display: flex;
+    gap:2rem;
+    justify-content: space-between;
+    font-size:1.4rem;
+    
+}
+.navlinks a{
+    text-decoration: none;
+    color:black;
+}
+.navlinks a:hover{
+ font-weight: 900;
+}
+.hero-section{
+    display: flex;
+    position:relative;
+    margin-top: 7rem;
+    gap:20rem;
+    width: 100%;
+}
+.left-hero{
+display: flex;
+flex-flow: column;
+gap:2rem;
+width: 60%;
+}
+.right-hero{
+    display: flex;
+    position: relative;
+    width: 40%;
+}
+.hero-section-line1 , .hero-section-line2{
+  font-size:36px;
+  font-weight: 300;
+}
+.role{
+    color:rgb(8, 8, 224);
+    font-size: 36px;
+    font-weight: 700;
+}
+.hero-section-line3{
+    font-size: 20px;
+}
+.btn{
+    background-color: red;
+    padding:10px 20px 10px 20px;
+    width: fit-content;/*content tak ka width hi lega*/
+    color:white;
+    font-size:18px;
+    box-shadow: 3px 3px 5px 0px grey;
+    transform: scale(1.2);
+    position: relative;
+    border:none;
+    cursor:pointer;
+    transition:transform 1s ease;
+}
+.btn::before{/*original content se pehle kuch bhi content daal satke h .and for after original content ke badd kuch bhi content ho jata h , content ke alawa styling bhi content se pehle use kar sakte h*/
+content:"";
+background-color: rgb(255, 255, 255);
+position:absolute;
+top:2px;
+left:2px;
+right: 2px;
+bottom: 2px;
+/* inset: 2px;or just change left right top bottom values to 2px */
+/* padding:4px; here padding not works because of ::before so you can use inset same as padding*/
+transform:scaleX(0);
+transform-origin:left;/*transform from left*/
+transition:transform 1s ease;
+z-index: -1;
+
+}
+.btn:hover::before{
+transform:scaleX(1);
+}
+.btn:hover{
+color:black;
+}
+
+
+.icon{
+    position:absolute;
+}
+
+.icon-user{
+    z-index:-1;/*don't put unit otherwise not work*/
+    padding:25px;
+    top:-3rem;
+    animation-name: user;
+    animation-timing-function: ease-in-out;
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+}
+@keyframes user{
+ 0%{
+    box-shadow: 4px 4px 4px 4px grey;
+    transform: scale(0.9);
+ }
+ 50%{
+    filter: grayscale(1);
+    transform: scale(1.01);
+     box-shadow: 4px 4px 4px 4px rgb(255, 255, 255);
+ }
+ 100%{
+      box-shadow: 4px 4px 4px 4px grey;
+        transform: scale(0.9);
+ }
+}
+
+.icon-cube{
+    top:-22%;
+    right: -22%;
+    animation: cube 2s ease-in-out infinite;
+}
+@keyframes cube {
+    0%{
+        transform: rotateY(0deg) translateY(0);
+   
+    }
+    50%{
+         transform:rotateY(180deg) translateY(-15px);
+        
+    }
+    100%{
+        transform:rotateY(360deg) translateY(0px);
+    }
+}
+
+.icon-dot{
+    bottom:-28%;
+    right: -22%;
+    animation: dot 3s ease-in-out infinite;
+}
+@keyframes dot {
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+         transform:translateY(15px);
+    }
+    100%{
+        transform: translateY(0px);
+    }
+}
+.icon-circle{
+   left:0%;
+  bottom:-30%;
+    animation: circle 5s linear alternate infinite;
+}
+@keyframes circle {
+   
+    50%{
+       left:8%;
+       bottom:-25%;
+    }
+    
+}
+ .icon-zigzag{
+    left:0%;
+    top:-22%;
+    animation: zigzag 3s ease-in-out infinite;
+}
+@keyframes zigzag {
+ 
+    50%{
+       left:5%;
+       top:-28%;
+    }
+}
+    
+.icon-plus{
+   left:50%;
+   top:-20%;
+    animation: plus 5s ease-in-out infinite;
+}
+@keyframes plus {
+   
+    50%{
+       top:-25%;
+       left:55%;
+    }
+    
+}
+#non-click{
+    user-select: none;
+    color:rgb(209, 210, 211);
+    font-size: 7rem;
+    margin-top: 5rem;
+}
+#project-body{
+    padding:4%;
+    margin-top:-28px;
+    background-color:rgb(209, 210, 211) ;
+}
+
+#project-heading{
+    color:red;
+    font-size: 6rem;
+    width: fit-content;/*if don't write this then h1 tag takes whole width so no space for margin so do this will reduce the width and margin 0px auto will work.*/
+   margin:0px auto;
+   padding-bottom:3%;
+}
+
+.project-container{
+    max-width: 1100px;/*VVVVVVV IMPORTANT HERE USE MAX WIDTH AS THIS WILL NOT CUT THE CONTENT WHEN SIZE DECREASES OF SCREEN AS WHEN DECREASE WIDTH WILL AUTOMATICALLY DECREASES*/
+    display: flex;
+    flex-direction: column;
+    gap:100px;
+    margin:0px auto;
+}
+
+.project-skill{
+    display: flex;
+    flex-wrap:wrap;
+    gap:3%;
+}
+.skill-img{
+    width: 40px;
+    
+}
+.skill-img img{
+    width: 40px;
+}
+.project{
+    width:90%;
+    /*aspect-ration:16/9 instead of heigth use .*/
+    height:550px;/*give in px not in vh as will disturb*/
+    background-image: url(./images/projects/Project1.png);
+    background-position: center ;
+    background-size: cover; 
+    position:relative;
+}
+.project::after{
+    content:"";
+    background-color: rgba(0, 0, 0, 0.568);
+    position:absolute;
+    top:0%;
+    bottom:0%;
+    right:0%;
+    left:0%;
+    z-index:5;
+    box-shadow: 0 0 17px 8px grey;
+}
+.project::before{
+    content:"";
+    background-color: rgba(0, 102, 255, 0.35);
+    position:absolute;
+    top:0%;
+    bottom:0%;
+    right:0%;
+    left:0%;
+    transform-origin: left;
+    transform:scaleX(0);/*use scale not translate as translate moves but we want to increase the width*/
+    transition:all 0.5s ease;
+   
+}
+.project:hover::before{/*::BEFORE project's element so selection it is done by ::before don't do .project:hover .project::before{}----->>> wrong as space is given then treat like child but before is element and selection it is done by ::before VVVVVV IMP DON'T GET CONFUSED .......*/
+    transform: scaleX(1);
+}
+.p2{
+align-self: flex-end;
+background-image: url(./images/projects/Project2.png);
+}
+.p3{
+background-image: url(./images/projects/Project3.png);
+}
+.p4{
+align-self: flex-end;
+background-image: url(./images/projects/Project4.png);
+}
+
+.project-content{
+    flex-direction: column;
+    position:absolute;
+    z-index:9;
+    color:white;
+    width: 55%;
+    padding:10%;
+    transition:all 0.5s ease;
+}
+.project:hover .project-content{
+    transform:scale(1.2);
+}
+.project-heading{
+    font-size: 3rem;
+    padding:3%;
+}
+.project-description{
+    font-style: italic;
+    font-size:1.4rem;
+    font-weight: lighter;
+}
+.pbtn{
+    margin-top:4%;
+}
+.project-number{
+    font-size: 11rem;
+    color:white;
+    position:absolute;
+    z-index: 9;
+    top:-2%;
+    right:-1%;
+    display:none;/*also by opacity*/
+}
+.project:hover .project-number{
+    display: block;
+}
+#skills{
+width: 100%;
+background-color: white;
+display: flex;
+justify-content: center;
+align-content: center;
+position:relative;
+}
+
+.skill-container{
+    display: flex;
+    gap:5%;
+    max-width:1100px;
+      margin:0px auto;
+    gap:20%;
+    padding:10%;
+}
+
+.left-skill-content{
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+.right-skill-content{
+    display: flex;
+    flex-wrap: wrap;
+    width: 50%;
+    column-gap: 20%;
+    row-gap:5%;
+}
+
+.left-skill-heading{
+    font-size:3rem;
+    color: orange;
+}
+.left-skill-heading::first-letter{
+    font-size: 4rem;
+}
+.right-skill-content>.skill-img img{
+    width: 60px;
+    transition: scale 0.4s ease;
+    cursor:pointer;
+}
+
+.right-skill-content>.skill-img img:hover{
+    transform: scale(1.1);
+}
+#non-click1{
+    position:absolute;
+    right:0;
+    bottom:0;
+    color:rgb(209, 210, 211);
+    font-size:7rem;
+    user-select: none;
+}
+
+#contact{
+padding:4%;
+margin-top:-28px;
+background-color:rgb(209, 210, 211) ;
+}
+.contact-container{
+    max-width: 1100px;/*VVVVVVV IMPORTANT HERE USE MAX WIDTH AS THIS WILL NOT CUT THE CONTENT WHEN SIZE DECREASES OF SCREEN AS WHEN DECREASE WIDTH WILL AUTOMATICALLY DECREASES*/
+    display: flex;
+    flex-direction: column;
+    margin:0px auto;
+}
+.move{
+   align-self: flex-start;
+}
+.contact-heading{
+    color:red;
+    font-size:4rem;
+}
+.contact-sub-heading{
+   color:rgb(110, 110, 145);
+   font-size:3rem;
+   text-transform: capitalize;
+}
+.footlinks{
+height:30%;
+background-color:rgb(58, 68, 122);
+}
+.footlinks>a{
+    color:white;
+}
+/* .form-container{
+    align-self: center;
+    border: 1px solid;
+   display: flex;
+   width:70%;
+   margin:2rem 5rem;
+} */
+.form{
+    display: flex;
+    flex-flow: column;
+    width:60%;
+    align-self: center;
+}
+.form-elements>input{
+    width: 100%;
+    margin-top:2%;
+    height: 40px;
+    border-radius: 10px;
+}
+input::placeholder , textarea::placeholder{
+    font-size: 1.1rem;
+}
+.form-elements>textarea{
+      margin-top:2%;
+      width: 100%;
+       border-radius: 10px;
+    
+}
+.footlinks{
+       display: flex;
+       justify-content: space-around;
+       align-items: center;
+}
+.footlinks a{
+    text-decoration: none;
+    color:rgb(255, 255, 255);
+    font-size: 2rem;
+}
+@media (max-width: 900px) {
+
+    /* GENERAL */
+    .container {
+        width: 90%;
+    }
+
+    /* NAVBAR */
+    .navtxt::first-letter {
+        font-size: 3.5rem;
+    }
+    .navtxt span {
+        font-size: 1.3rem;
+        bottom: .5rem;
+    }
+    .navlinks {
+        font-size: 1.1rem;
+        gap: 1rem;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 3rem;
+        margin-top: 3rem;
+    }
+    .left-hero, .right-hero {
+        width: 100%;
+    }
+    .right-hero{
+      justify-content: center;
+      align-items: center;
+    }
+    .icon-user{
+        /* animation-play-state: paused; */
+        padding:0px;
+    }
+    .exclude{
+        display: none;
+    }
+    .hero-section-line1,
+    .hero-section-line2,
+    .role {
+        font-size: 24px;
+    }
+
+    .hero-section-line3 {
+        font-size: 16px;
+    }
+
+    .btn {
+        transform: scale(1);
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    /* Move + scale icons */
+    .icon {
+        transform: scale(.7);
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    /* PROJECT SECTION */
+    #project-heading {
+        font-size: 3rem;
+        text-align: center;
+    }
+
+    .project {
+        width: 100%;
+        height: 320px;  /* prevent cutting */
+    }
+
+    .project-content {
+        width: 85%;
+        padding: 5%;
+        transform: none !important;
+        text-align: center;
+    }
+
+    .project-heading {
+        font-size: 2rem;
+    }
+
+    .project-description {
+        font-size: 1rem;
+    }
+
+    .project-number {
+        font-size: 6rem;
+        right: 3%;
+    }
+    #non-click{
+        filter:opacity(0);
+    }
+    .skill-container{
+        flex-direction: column;
+    }
+   .left-skill-content , .right-skill-content{
+       width: 100%;
+       margin-top: 10%;
+   }
+   #non-click1{
+    filter: opacity(0);
+   }
+   .contact-sub-heading{
+    font-size:2rem;
+   }
+}
+
